@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البوابة السينمائية للطقس المستقبلي | Climate Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="global-loader" id="loadingScreen"><div class="spinner"></div></div>
+    <div class="error-toast" id="errorPopup"><i class="fas fa-exclamation-circle"></i> <span id="errorMsg">المدينة غير صحيحة!</span></div>
+    <div id="weather-particles"></div>
+    <audio id="weatherSound" loop></audio>
+
+    <div class="container">
+
+        <header>
+            <div class="logo-area">
+                <h1>مستكشف الطقس الفلكي</h1>
+                <div id="live-clock">--:--:-- م</div>
+            </div>
+            <div class="controls">
+                <button type="button" class="circle-btn" id="audioToggle" title="تشغيل الأصوات المحيطية"><i class="fas fa-volume-mute"></i></button>
+                <button type="button" class="circle-btn" id="geoBtn" title="موقعي الحالي"><i class="fas fa-location-crosshairs"></i></button>
+                <button type="button" class="circle-btn" id="themeBtn" title="تغيير الثيم"><i class="fas fa-moon"></i></button>
+            </div>
+        </header>
+
+        <div class="favorites-bar" id="favBar"></div>
+
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" id="mainSearchInput" placeholder="ابحث عن مدينة عالمية... (مثال: London, Tokyo)" autocomplete="off">
+                <button type="button" id="searchBtn"><i class="fas fa-magnifying-glass"></i> استكشف</button>
+            </div>
+            <div class="suggestions-box" id="suggestBox"></div>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <div class="glass-card" id="mainCurrentCard">
+                <div class="city-title">
+                    <span id="lblCity">القاهرة</span>
+                    <i class="far fa-star fav-star" id="lblStar" role="button" tabindex="0" aria-label="إضافة للمفضلة"></i>
+                </div>
+                <div class="icon-anim-box" id="lblIcon">☀️</div>
+                <div class="temp-huge" id="lblTemp">--°</div>
+                <p id="lblCondition" class="condition-text">صافي</p>
+
+                <div class="details-grid">
+                    <div class="detail-item"><i class="fas fa-temperature-high"></i><span>المحسوسة</span><strong id="valFeels">--°</strong></div>
+                    <div class="detail-item"><i class="fas fa-droplet"></i><span>الرطوبة</span><strong id="valHum">--%</strong></div>
+                    <div class="detail-item"><i class="fas fa-wind"></i><span>الرياح</span><strong id="valWind">-- كم/س</strong></div>
+                    <div class="detail-item"><i class="fas fa-eye"></i><span>الرؤية</span><strong id="valVis">-- كم</strong></div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3>تحليل المنحنيات الحرارية والرطوبة 📈</h3>
+                <div class="chart-box">
+                    <canvas id="weatherAnalyticsChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <h3 class="forecast-title">التوقعات الفلكية للخمسة أيام القادمة 📅</h3>
+        <div class="forecast-scroll" id="forecastWrapper"></div>
+
+        <div class="glass-card comparison-zone">
+            <h3 class="comparison-heading"><i class="fas fa-code-compare"></i> المقارنة السينمائية المباشرة</h3>
+            <div class="compare-bar">
+                <input type="text" id="compCity1" placeholder="اسم المدينة الأولى...">
+                <input type="text" id="compCity2" placeholder="اسم المدينة الثانية...">
+                <button type="button" class="btn-accent" id="compareBtn">قارن الطقس فوراً</button>
+            </div>
+
+            <div class="compare-grid-layout" id="compareOutputRow" hidden>
+                <div class="glass-card compare-card-inner">
+                    <h2 id="c1Title" class="compare-city-title">--</h2>
+                    <div id="c1Icon" class="icon-anim-box"></div>
+                    <div class="temp-huge" id="c1Temp">--°</div>
+                    <div class="details-grid">
+                        <div class="detail-item"><span>الرطوبة</span><strong id="c1Hum">--</strong></div>
+                        <div class="detail-item"><span>الرياح</span><strong id="c1Wind">--</strong></div>
+                    </div>
+                </div>
+                <div class="glass-card compare-card-inner">
+                    <h2 id="c2Title" class="compare-city-title">--</h2>
+                    <div id="c2Icon" class="icon-anim-box"></div>
+                    <div class="temp-huge" id="c2Temp">--°</div>
+                    <div class="details-grid">
+                        <div class="detail-item"><span>الرطوبة</span><strong id="c2Hum">--</strong></div>
+                        <div class="detail-item"><span>الرياح</span><strong id="c2Wind">--</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/app.js" defer></script>
+</body>
+</html>
