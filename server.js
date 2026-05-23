@@ -18,20 +18,24 @@ function loadEnv() {
 
 loadEnv();
 
-const API_KEY = process.env.OPENWEATHER_API_KEY;
 const PORT = process.env.PORT || 3000;
 const BASE = 'https://api.openweathermap.org';
 
-if (!API_KEY) {
-    console.error('Missing OPENWEATHER_API_KEY in .env');
-    process.exit(1);
+function getApiKey() {
+    return process.env.OPENWEATHER_API_KEY;
 }
 
 const app = express();
 
 async function proxyOpenWeather(urlPath, searchParams) {
+    const apiKey = getApiKey();
+    if (!apiKey) {
+        const err = new Error('OPENWEATHER_API_KEY not configured');
+        err.status = 500;
+        throw err;
+    }
     const url = new URL(BASE + urlPath);
-    url.searchParams.set('appid', API_KEY);
+    url.searchParams.set('appid', apiKey);
     for (const [key, value] of Object.entries(searchParams)) {
         if (value != null && value !== '') url.searchParams.set(key, value);
     }
@@ -78,8 +82,17 @@ app.get('/api/geocode', async (req, res) => {
     }
 });
 
-app.use(express.static(__dirname));
+const publicDir = path.join(__dirname, 'public');
+app.use(express.static(publicDir));
 
-app.listen(PORT, () => {
-    console.log(`Weather app: http://localhost:${PORT}`);
-});
+module.exports = app;
+
+if (require.main === module) {
+    if (!getApiKey()) {
+        console.error('Missing OPENWEATHER_API_KEY. Set it in .env locally or in hosting env vars.');
+        process.exit(1);
+    }
+    app.listen(PORT, () => {
+        console.log(`Weather app: http://localhost:${PORT}`);
+    });
+}
