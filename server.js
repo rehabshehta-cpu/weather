@@ -82,7 +82,8 @@ app.get('/api/geocode', async (req, res) => {
     }
 });
 
-app.use(express.static(__dirname));
+const publicDir = path.join(__dirname, 'public');
+app.use(express.static(publicDir));
 
 module.exports = app;
 

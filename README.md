@@ -32,16 +32,17 @@ npm start
 
 ## النشر على Vercel (موصى به)
 
-1. ادخل [vercel.com](https://vercel.com) وسجّل بحساب GitHub.
-2. **Add New → Project** واختر repo: `rehabshehta-cpu/weather`.
-3. الإعدادات الافتراضية كافية (Vercel يكتشف `server.js` تلقائياً).
-4. **Environment Variables** → أضف:
-   - `OPENWEATHER_API_KEY` = مفتاحك من [OpenWeather](https://home.openweathermap.org/api_keys)
-5. اضغط **Deploy**.
+1. ادخل [vercel.com](https://vercel.com) واربطي repo: `rehabshehta-cpu/weather`.
+2. Vercel يكتشف `server.js` تلقائياً — الملفات الثابتة في **`public/`** (مطلوب على Vercel).
+3. **Settings → Environment Variables** (مهم جداً):
+   - الاسم: `OPENWEATHER_API_KEY`
+   - القيمة: مفتاحك من [OpenWeather](https://home.openweathermap.org/api_keys)
+   - فعّلي: **Production** + **Preview**
+4. بعد كل `git push`: **Deployments → Redeploy** (أو انتظري النشر التلقائي).
 
-بعد النشر ستحصلين على رابط مثل: `https://weather-xxxx.vercel.app` — ضعيه في البوست والـ portfolio.
+**الرابط الحالي:** https://weather-iota-blue.vercel.app/
 
-> GitHub يبقى للكود؛ Vercel للنسخة الحية التي يفتحها الزوار.
+> بدون `OPENWEATHER_API_KEY` على Vercel يظهر خطأ: `OPENWEATHER_API_KEY not configured`
 
 ## بديل: Render
 
@@ -51,8 +52,8 @@ npm start
 
 ## الملفات
 
-- `index.html` — الواجهة
-- `css/styles.css` — التنسيق
-- `js/app.js` — المنطق
+- `public/index.html` — الواجهة
+- `public/css/styles.css` — التنسيق
+- `public/js/app.js` — المنطق
 - `server.js` — وسيط API (يخفي المفتاح)
 - `.env` — محلي فقط (غير مرفوع على Git)
