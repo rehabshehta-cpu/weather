@@ -82,12 +82,11 @@ app.get('/api/geocode', async (req, res) => {
     }
 });
 
-const publicDir = path.join(__dirname, 'public');
-app.use(express.static(publicDir));
+app.use(express.static(__dirname));
 
 module.exports = app;
 
-if (require.main === module) {
+if (!process.env.VERCEL) {
     if (!getApiKey()) {
         console.error('Missing OPENWEATHER_API_KEY. Set it in .env locally or in hosting env vars.');
         process.exit(1);

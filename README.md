@@ -51,10 +51,8 @@ npm start
 
 ## الملفات
 
-- `public/index.html` — الواجهة (Vercel يخدمها من CDN)
-- `public/css/styles.css` — التنسيق
-- `public/js/app.js` — المنطق
+- `index.html` — الواجهة
+- `css/styles.css` — التنسيق
+- `js/app.js` — المنطق
 - `server.js` — وسيط API (يخفي المفتاح)
 - `.env` — محلي فقط (غير مرفوع على Git)
-
-> على Vercel: الملفات الثابتة لازم تكون في `public/` — `express.static()` لا يعمل هناك.
